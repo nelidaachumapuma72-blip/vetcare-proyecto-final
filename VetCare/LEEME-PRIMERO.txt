@@ -1,0 +1,62 @@
+VETCARE - SISTEMA DE GESTIÓN VETERINARIA (Laravel 13)
+=====================================================
+
+Este paquete ya trae todo lo necesario para ejecutarse: dependencias de PHP
+(carpeta vendor), estilos y scripts compilados (public/build) y una base de
+datos SQLite con datos de demostración (database/database.sqlite).
+NO necesitas Composer, Node.js ni MySQL.
+
+REQUISITOS
+----------
+- PHP 8.3 o superior con las extensiones: pdo_sqlite, sqlite3, mbstring,
+  openssl, fileinfo y gd (gd solo para imágenes en PDF; opcional).
+  * Windows: lo más simple es Laragon (trae PHP 8.3+) o XAMPP con PHP 8.3+.
+    En php.ini quita el ";" de: extension=pdo_sqlite, extension=sqlite3,
+    extension=fileinfo, extension=mbstring, extension=openssl
+  * Verifica con:  php -v   y   php -m
+
+CÓMO INICIAR
+------------
+Windows:      doble clic en  iniciar-windows.bat
+Linux/macOS:  ./iniciar-linux-mac.sh
+Manual:       php artisan storage:link   (solo la primera vez)
+              php artisan serve
+Luego abre:   http://127.0.0.1:8000
+
+USUARIOS DE DEMOSTRACIÓN (contraseña de todos: password)
+---------------------------------------------------------
+Administrador   admin@vetcare.test
+Recepcionista   recepcion@vetcare.test
+Veterinaria     vet@vetcare.test
+Veterinario     vet2@vetcare.test
+Cliente         cliente@vetcare.test
+
+CÓMO EJECUTAR LAS PRUEBAS
+-------------------------
+En la carpeta del proyecto:
+    php artisan test
+Usa una base de datos en memoria (no modifica los datos de demostración).
+Resultado esperado: 192 pruebas aprobadas.
+Para ver solo un grupo:  php artisan test --filter=BillingTest
+
+VOLVER A LOS DATOS INICIALES
+----------------------------
+    php artisan migrate:fresh --seed
+(borra todo lo registrado y vuelve a cargar los datos de demostración)
+
+CORREOS
+-------
+En este paquete los correos no se envían: quedan escritos en
+storage/logs/laravel.log (MAIL_MAILER=log), y se procesan al instante
+(QUEUE_CONNECTION=sync). Para enviar correos reales configura MAIL_* en .env.
+
+PAGOS CON YAPE / PLIN
+---------------------
+El número que se muestra en caja y comprobantes está en el archivo .env:
+VETCARE_WALLET_NUMBER y VETCARE_WALLET_HOLDER.
+
+PROBLEMAS FRECUENTES
+--------------------
+- "could not find driver": falta activar pdo_sqlite en php.ini.
+- Las fotos de mascotas no se ven: ejecuta  php artisan storage:link
+- Puerto 8000 ocupado:  php artisan serve --port=8080
